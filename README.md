@@ -19,7 +19,7 @@ Our [regression target](screening/regression.py) measures log excess above the c
 
 ## Reproduce the results
 
-The [Colab notebook](https://colab.research.google.com/drive/1e6-4E_McmEdzK5ZQs_-oN_ipZmKjDCPG) starts with a single-slide example and fits all six methods across eight markers. It downloads the frozen CNN–ViT features automatically.
+The [Colab notebook](https://colab.research.google.com/drive/1e6-4E_McmEdzK5ZQs_-oN_ipZmKjDCPG) starts with a CD3 example on one test slide. You can vary the number of cells selected and the training cutoff independently. The full study fits all six methods across eight markers using the same frozen CNN–ViT features.
 
 For a local run, save [cell-screening-features.zip](https://github.com/yyttim/top-k-cell-selection/releases/download/v1.0.0/cell-screening-features.zip) in `inputs/`. The commands below use Python 3.13 and write results to `reproduced/`.
 
@@ -33,7 +33,7 @@ Append `--only screen` to both scripts for the main comparison and ablation. To 
 
 ## Experimental setup
 
-The main screen uses 128 principal components and 40 draws of 64 training fields per marker. The [feature sweep](experiments/features.py) uses all eligible fields.
+We train on one BSCCMNIST preparation and evaluate one slide per marker from a second preparation. The main screen uses 128 principal components and 40 draws of 64 training fields per marker. We average over draws on each test slide, then weight the eight markers equally. The [feature sweep](experiments/features.py) uses all eligible training fields.
 
 The [cutoff sweep](experiments/cutoffs.py) re-estimates thresholds in each training fold. The paired comparisons at 20% and 1% hold them fixed within each draw.
 
