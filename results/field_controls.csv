@@ -1,0 +1,4 @@
+draws,reference,adjusted_hits,reference_hits,gain,lo,hi
+original,upper_tail_full_centering,49.09375,48.715625,0.378125,-0.463051193,1.21930119
+original,upper_tail_random_fields,49.09375,47.4563281,1.63742188,0.511272759,2.76357099
+fresh,upper_tail,48.86875,47.459375,1.409375,0.559375,2.259375

@@ -1,0 +1,14 @@
+__pycache__/
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+reproduced/
+inputs/
+cell-screening-*/
+*.zip
+*.pt
+*.part
+screening-readouts.npz
+.DS_Store
+Thumbs.db

@@ -1,0 +1,10 @@
+numpy==2.1.2
+scipy==1.17.1
+pandas==2.3.3
+numba==0.65.0
+threadpoolctl==3.6.0
+matplotlib==3.10.8
+fonttools==4.62.1
+pillow==11.0.0
+scikit-learn==1.8.0
+clarabel==0.11.1

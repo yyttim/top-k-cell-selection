@@ -1,0 +1,3 @@
+upper_percent,binary_hits,four_bin_hits,exact_hits,group_mean_hits,exchanged,score_change_correlation,entering_hit_fraction,leaving_hit_fraction
+20,42,47.328125,47.428125,45.984375,50.471875,0.3029682415,0.4358863228,0.330320104
+1,38.978125,34.496875,34.30625,38.978125,57.753125,0.001703296278,0.299280342,0.3768735458

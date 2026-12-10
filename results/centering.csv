@@ -1,0 +1,4 @@
+method,reference,method_hits,reference_hits,gain,lo,hi
+full_centering,intensity_mse,47.2625,45.390625,1.871875,0.2550821526,3.488667847
+field_only,full_centering,47.828125,47.2625,0.565625,-0.19078587,1.32203587
+field_only,intensity_mse,47.828125,45.390625,2.4375,1.06512683,3.80987317

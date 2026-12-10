@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.npz binary
+encoder/vendor/reference_model.py -text
+encoder/vendor/LICENSE -text
