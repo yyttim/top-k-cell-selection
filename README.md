@@ -19,7 +19,7 @@ Our [regression target](screening/regression.py) measures log excess above the c
 
 ## Reproduce the results
 
-The [Colab notebook](https://colab.research.google.com/drive/1e6-4E_McmEdzK5ZQs_-oN_ipZmKjDCPG) starts with a CD3 example on one test slide. You can vary the number of cells selected and the training cutoff independently. The full study fits all six methods across eight markers using the same frozen CNN–ViT features.
+The [Colab notebook](https://colab.research.google.com/drive/1e6-4E_McmEdzK5ZQs_-oN_ipZmKjDCPG) fits all six methods across eight markers from frozen CNN–ViT features. In the main comparison, you can vary the number of cells selected per slide from 1 to 384 and compare precision and hit counts.
 
 For a local run, save [cell-screening-features.zip](https://github.com/yyttim/top-k-cell-selection/releases/download/v1.0.0/cell-screening-features.zip) in `inputs/`. The commands below use Python 3.13 and write results to `reproduced/`.
 
