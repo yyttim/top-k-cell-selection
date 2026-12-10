@@ -3,19 +3,25 @@
 Yuntian Yang and Yiyang Zhang<br>
 MIT 9.520, Project 48, Group 6
 
-We rank white blood cells using transmitted-light images and select 96 for follow-up, one per well. A hit is a cell in the brightest 10% of its slide by measured fluorescence.
+We use transmitted-light images to select 96 white blood cells for follow-up, one per well. A hit is a cell in the brightest 10% of its slide by measured fluorescence.
 
-Across eight markers, **field-adjusted upper-tail regression** recovered an average of 49.09 hits per plate, compared with 45.87 for ListNet. Regressing directly on fluorescence gave the highest [whole-slide Spearman correlation](results/metrics.csv) but recovered 45.39 hits per plate.
+Across eight markers, field-adjusted upper-tail regression averaged **49.09 hits per plate**, compared with 45.87 for ListNet and 45.39 for intensity regression. Intensity regression had the highest [whole-slide Spearman correlation](results/metrics.csv).
 
-![Mean precision as the number of selected cells increases from 1 to 384. Field-adjusted upper-tail regression leads all five baselines.](figures/field-benchmark.png)
+![Mean precision for six methods over 1 to 384 selections per slide.](figures/field-benchmark.png)
 
-We fit a ridge model to a [target](screening/regression.py) that preserves intensity differences among the brightest 20% of training cells. This lets the model distinguish cells just below the hit threshold from much dimmer cells. We also shrink each microscope field’s mean toward the training mean, preserving differences between cells imaged together.
+## Training targets
+
+ListNet’s advantage over intensity regression was largest with low-dimensional image features. At eight principal components, fitting ListNet’s four brightness grades under squared loss closed [79% of the gap](results/label_loss.csv). At 96 components the two methods were nearly tied.
+
+Grading the brightest 20% of training cells outperformed a binary target at the [same cutoff](figures/graded-cutoff-sweep.pdf). This range includes cells just below the hit threshold. Restricting grades to the brightest 1% reversed the effect.
+
+Our [regression target](screening/regression.py) measures log excess above the cutoff for the brightest 20%. We shrink each microscope field’s mean log excess toward the overall training mean, preserving differences between cells imaged together. The fitted model scores new cells from images alone.
 
 ## Reproduce the results
 
-The [Colab notebook](https://colab.research.google.com/drive/1e6-4E_McmEdzK5ZQs_-oN_ipZmKjDCPG) starts with a CD3 example and fits all six methods on eight markers. It downloads the frozen CNN–ViT features automatically.
+The [Colab notebook](https://colab.research.google.com/drive/1e6-4E_McmEdzK5ZQs_-oN_ipZmKjDCPG) starts with a single-slide example and fits all six methods across eight markers. It downloads the frozen CNN–ViT features automatically.
 
-For a local run, save [cell-screening-features.zip](https://github.com/yyttim/top-k-cell-selection/releases/download/v1.0.0/cell-screening-features.zip) in `inputs/`. These commands use Python 3.13 and write results to `reproduced/`.
+For a local run, save [cell-screening-features.zip](https://github.com/yyttim/top-k-cell-selection/releases/download/v1.0.0/cell-screening-features.zip) in `inputs/`. The commands below use Python 3.13 and write results to `reproduced/`.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -25,20 +31,15 @@ python plot.py reproduced/results
 
 Append `--only screen` to both scripts for the main comparison and ablation. To redraw all five figures from the [included tables](results), run `python plot.py`.
 
-<details>
-<summary>Notes on the experiments</summary>
+## Experimental setup
 
-The main screen uses 128 principal components and 40 draws of 64 training fields per marker. In the [feature sweep](experiments/features.py) we use all eligible fields. At eight components, switching from intensity to four brightness grades under squared loss closed 79% of the gap between intensity regression and ListNet.
+The main screen uses 128 principal components and 40 draws of 64 training fields per marker. The [feature sweep](experiments/features.py) uses all eligible fields.
 
-The [cutoff sweep](experiments/cutoffs.py) estimates thresholds within each training fold. The paired comparisons fix them within a draw. Table 1 uses integer grades, while Table 2 uses the mean log excess in each bin.
+The [cutoff sweep](experiments/cutoffs.py) re-estimates thresholds in each training fold. The paired comparisons at 20% and 1% hold them fixed within each draw.
 
-For the training-defined hit threshold and the within-field permutation test, we calibrated the [bootstrap intervals](screening/calibration.npz) jointly across both transfer directions. New resamples use only the current contrasts.
+The training-defined hit threshold and the within-field permutation test use [bootstrap intervals](screening/calibration.npz) calibrated jointly across both transfer directions.
 
-</details>
-
-## Data and encoder
-
-The images and fluorescence measurements come from [BSCCM](https://doi.org/10.5061/dryad.sxksn038s). The [encoder instructions](encoder) cover pretraining and feature extraction using the CNN–ViT architecture of [Nazir and Behera](https://doi.org/10.1007/978-3-032-31666-0_41).
+The images and fluorescence measurements come from [BSCCM](https://doi.org/10.5061/dryad.sxksn038s). The [encoder instructions](encoder) cover pretraining and feature extraction with the CNN–ViT architecture of [Nazir and Behera](https://doi.org/10.1007/978-3-032-31666-0_41).
 
 ## AI Usage Statement
 
