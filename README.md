@@ -38,8 +38,6 @@ We train on one BSCCMNIST preparation and evaluate one slide per marker from a s
 
 The [cutoff sweep](figures/graded-cutoff-sweep.pdf) re-estimates thresholds in each training fold. The paired comparisons at 20% and 1% hold them fixed within each draw.
 
-The training-defined hit threshold and the within-field permutation test use bootstrap intervals calibrated jointly across both transfer directions.
-
 The images and fluorescence measurements come from [BSCCM](https://doi.org/10.5061/dryad.sxksn038s). The [encoder instructions](encoder) cover pretraining and feature extraction with the CNN–ViT architecture of [Nazir and Behera](https://doi.org/10.1007/978-3-032-31666-0_41).
 
 ## AI Usage Statement
