@@ -1,7 +1,8 @@
 # Training Objectives for Top-k Cell Selection
 
 Yuntian Yang and Yiyang Zhang<br>
-MIT 9.520, Project 48, Group 6
+MIT 9.520, Project 48, Group 6<br>
+Colab notebook: <https://colab.research.google.com/drive/1e6-4E_McmEdzK5ZQs_-oN_ipZmKjDCPG>
 
 We use transmitted-light images to select 96 white blood cells for follow-up, one per well. A hit is a cell in the brightest 10% of its slide by measured fluorescence.
 
